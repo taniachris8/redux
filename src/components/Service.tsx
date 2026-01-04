@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type ServiceProps = {
   service: ServiceType;
-  onEdit: (id: string) => void;
+  onEdit: (service: ServiceType) => void;
   onDelete: (id: string) => void;
   editingId: string;
   handleCancel: () => void;
@@ -30,14 +30,14 @@ export function Service({
 
   return (
     <>
-      <div className={editingId ? "service editing" : "service"}>
+      <div className={editingId === id ? "service editing" : "service"}>
         <p className="service-name">{name}</p>
         <p className="service-price">{price}</p>
         <img
           src="/icons/icons8-edit-50.png"
           alt="Edit icon"
           className="edit-btn"
-          onClick={() => onEdit(id)}
+          onClick={() => onEdit(service)}
         />
         <img
           src="/icons/icons8-delete-50.png"

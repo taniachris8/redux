@@ -1,6 +1,18 @@
 import { nanoid } from "nanoid";
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Services } from "./Services";
+import { rootReducer } from "../state/store";
+
+import {
+  addService,
+  updateService,
+  deleteService,
+  setFormField,
+  startEditing,
+  cancelEditing,
+  setValidationError,
+  clearForm,
+} from "../state/actions/actionCreator.ts";
 
 export type ServiceType = {
   id: string;
@@ -9,75 +21,59 @@ export type ServiceType = {
 };
 
 export function ServiceForm() {
-  const [serviceName, setServiceName] = useState("");
-  const [servicePrice, setServicePrice] = useState("");
-  const [services, setServices] = useState<ServiceType[]>([]);
-  const [error, setError] = useState("");
-  const [editingId, setEditingId] = useState("");
+    const dispatch = useDispatch();
+    
+  const { serviceName, servicePrice, editingId, error } = useSelector(
+    (state: ReturnType<typeof rootReducer>) => state.formReducer
+  );
 
-  function validateForm(name: string, price: string) {
+  const services = useSelector(
+    (state: ReturnType<typeof rootReducer>) => state.servicesReducer.services
+  );
+
+  function validateForm(name: string, price: number) {
     if (name.trim().length < 2) {
-      setError("Название услуги должно содержать хотя бы 2 символа");
+      dispatch(
+        setValidationError("Название услуги должно содержать хотя бы 2 символа")
+      );
+      return false;
     }
-    return name.trim().length >= 2 && Number(price) > 0;
+
+    if (!price || price < 0 || !/^\d+$/.test(price.toString())) {
+      dispatch(
+        setValidationError("Стоимость услуги должна быть числом, которое больше 0")
+      );
+      return false;
+    }
+    return true;
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!validateForm(serviceName, servicePrice)) return;
+    const priceNumber = Number(servicePrice);
+    if (!validateForm(serviceName, priceNumber)) return;
 
     if (editingId) {
-      setServices((prev) =>
-        prev.map((service) =>
-          service.id === editingId
-            ? {
-                ...service,
-                name: serviceName.trim(),
-                price: Number(servicePrice),
-              }
-            : service
-        )
+      dispatch(
+        updateService({
+          id: editingId,
+          name: serviceName.trim(),
+          price: priceNumber,
+        })
       );
+      dispatch(cancelEditing());
     } else {
-      const newService = {
-        name: serviceName.trim(),
-        id: nanoid(),
-        price: Number(servicePrice),
-      };
-      setServices((prev) => [...prev, newService]);
+      dispatch(
+        addService({
+          id: nanoid(),
+          name: serviceName.trim(),
+          price: priceNumber,
+        })
+      );
+      dispatch(clearForm());
     }
-
-    setServiceName("");
-    setServicePrice("");
-    setEditingId("");
   }
-
-  const handleEdit = (id: string) => {
-    setEditingId(id);
-    const serviceToEdit = services.find((s) => s.id === id);
-    if (serviceToEdit) {
-      setServiceName(serviceToEdit.name);
-      setServicePrice(serviceToEdit.price.toString());
-    } else {
-      return;
-    }
-    };
-    
-    const handleDelete = (id: string) => {
-        if (editingId) {
-            handleCancel();
-        } else {
-          setServices((prev) => prev.filter((service) => service.id !== id));
-        }
-    };
-
-  const handleCancel = () => {
-    setServiceName("");
-    setServicePrice("");
-    setEditingId("");
-    };
-    
 
   return (
     <>
@@ -87,22 +83,25 @@ export function ServiceForm() {
           className="service-name-input"
           name="service"
           value={serviceName}
-          onChange={(e) => setServiceName(e.target.value)}
+          onChange={(e) =>
+            dispatch(setFormField("serviceName", e.target.value))
+          }
           onFocus={() => {
-            setError("");
+            dispatch(setValidationError(""));
           }}
           placeholder="Например, Замена стекла"
           required
         />
         <input
-          type="number"
-          min={1}
+          type="text"
           className="service-price-input"
           name="price"
           value={servicePrice}
-          onChange={(e) => setServicePrice(e.target.value)}
+          onChange={(e) =>
+            dispatch(setFormField("servicePrice", e.target.value))
+          }
           onFocus={() => {
-            setError("");
+            dispatch(setValidationError(""));
           }}
           placeholder="Например, 10000"
           required
@@ -112,7 +111,7 @@ export function ServiceForm() {
         {editingId && (
           <button
             type="button"
-            onClick={() => handleCancel()}
+            onClick={() => dispatch(cancelEditing())}
             className="cancel-btn">
             Отмена
           </button>
@@ -120,7 +119,13 @@ export function ServiceForm() {
       </form>
       {error && <p className="error-message">{error}</p>}
 
-          <Services services={services} onEdit={handleEdit} onDelete={handleDelete} editingId={editingId} handleCancel={ handleCancel} />
+      <Services
+        services={services}
+        onEdit={(service) => dispatch(startEditing(service))}
+        onDelete={(id) => dispatch(deleteService(id)) }
+        editingId={editingId}
+        handleCancel={() => dispatch(cancelEditing())}
+      />
     </>
   );
 }

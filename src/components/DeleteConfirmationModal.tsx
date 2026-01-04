@@ -21,7 +21,12 @@ export function DeleteConfirmationModal({
           <button className="back-btn" onClick={() => setDeleteModal(false)}>
             Назад
           </button>
-          <button onClick={() => onDelete(id)} className="delete-modal-btn">
+          <button
+            onClick={() => {
+              onDelete(id);
+              setDeleteModal(false);
+            }}
+            className="delete-modal-btn">
             Удалить
           </button>
         </div>
