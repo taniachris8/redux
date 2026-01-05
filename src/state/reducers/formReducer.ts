@@ -5,6 +5,7 @@ import {
   CANCEL_EDITING,
   SET_VALIDATION_ERROR,
 } from "../actions/actionTypes.ts";
+import type { ServiceType } from "../../components/ServiceForm.tsx";
 
 type StateType = {
   serviceName: string;
@@ -20,14 +21,43 @@ const initialState: StateType = {
   error: "",
 };
 
-type ActionType = {
-  type: string;
-  payload: any;
+type SetFormFieldAction = {
+  type: typeof SET_FORM_FIELD;
+  payload: {
+    field: "serviceName" | "servicePrice";
+    value: string;
+  };
 };
+
+type StartEditingAction = {
+  type: typeof START_EDITING;
+  payload: ServiceType;
+};
+
+type SetValidationErrorAction = {
+  type: typeof SET_VALIDATION_ERROR;
+  payload: string;
+};
+
+type CancelEditingAction = {
+  type: typeof CANCEL_EDITING;
+};
+
+type ClearFormAction = {
+  type: typeof CLEAR_FORM;
+};
+
+type FormAction =
+  | SetFormFieldAction
+  | StartEditingAction
+  | SetValidationErrorAction
+  | CancelEditingAction
+  | ClearFormAction;
+
 
 export function formReducer(
   state = initialState,
-  action: ActionType
+  action: FormAction
 ): StateType {
   switch (action.type) {
     case SET_FORM_FIELD:

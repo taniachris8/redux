@@ -13,14 +13,29 @@ const initialState: StateType = {
   services: [],
 };
 
-type ActionType = {
-  type: string;
-  payload: any;
+type AddServiceAction = {
+  type: typeof ADD_SERVICE;
+  payload: ServiceType;
 };
+
+type UpdateServiceAction = {
+  type: typeof UPDATE_SERVICE;
+  payload: ServiceType;
+};
+
+type DeleteServiceAction = {
+  type: typeof DELETE_SERVICE;
+  payload: string;
+};
+
+type ServicesAction =
+  | AddServiceAction
+  | UpdateServiceAction
+  | DeleteServiceAction;
 
 export function servicesReducer(
   state = initialState,
-  action: ActionType
+  action: ServicesAction
 ): StateType {
   switch (action.type) {
     case ADD_SERVICE:
@@ -33,7 +48,6 @@ export function servicesReducer(
         ),
       };
     case DELETE_SERVICE:
-      console.log("clicked deleted");
       return {
         ...state,
         services: state.services.filter((s) => s.id !== action.payload),

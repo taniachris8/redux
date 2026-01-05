@@ -21,8 +21,8 @@ export type ServiceType = {
 };
 
 export function ServiceForm() {
-    const dispatch = useDispatch();
-    
+  const dispatch = useDispatch();
+
   const { serviceName, servicePrice, editingId, error } = useSelector(
     (state: ReturnType<typeof rootReducer>) => state.formReducer
   );
@@ -41,7 +41,9 @@ export function ServiceForm() {
 
     if (!price || price < 0 || !/^\d+$/.test(price.toString())) {
       dispatch(
-        setValidationError("Стоимость услуги должна быть числом, которое больше 0")
+        setValidationError(
+          "Стоимость услуги должна быть числом, которое больше 0"
+        )
       );
       return false;
     }
@@ -122,7 +124,7 @@ export function ServiceForm() {
       <Services
         services={services}
         onEdit={(service) => dispatch(startEditing(service))}
-        onDelete={(id) => dispatch(deleteService(id)) }
+        onDelete={(id) => dispatch(deleteService(id))}
         editingId={editingId}
         handleCancel={() => dispatch(cancelEditing())}
       />

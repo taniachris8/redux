@@ -1,16 +1,14 @@
-import './App.css'
-import { ServiceForm } from './components/ServiceForm'
+import "./App.css";
+import { ServiceForm } from "./components/ServiceForm";
 
 function App() {
-
   return (
     <>
-      <div className='container'>
-        <ServiceForm/>
+      <div className="container">
+        <ServiceForm />
       </div>
- 
     </>
-  )
+  );
 }
 
-export default App
+export default App;

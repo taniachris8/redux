@@ -2,12 +2,14 @@ type DeleteConfirmationModalProps = {
   setDeleteModal: (value: boolean) => void;
   onDelete: (id: string) => void;
   id: string;
+  handleCancel: () => void;
 };
 
 export function DeleteConfirmationModal({
   setDeleteModal,
   onDelete,
   id,
+  handleCancel
 }: DeleteConfirmationModalProps) {
   return (
     <>
@@ -25,6 +27,7 @@ export function DeleteConfirmationModal({
             onClick={() => {
               onDelete(id);
               setDeleteModal(false);
+              handleCancel();
             }}
             className="delete-modal-btn">
             Удалить

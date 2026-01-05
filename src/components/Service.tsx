@@ -20,14 +20,6 @@ export function Service({
   const { id, name, price } = service;
   const [deleteModal, setDeleteModal] = useState(false);
 
-  const handleClick = () => {
-    if (editingId) {
-      handleCancel();
-      return;
-    }
-    setDeleteModal(true);
-  };
-
   return (
     <>
       <div className={editingId === id ? "service editing" : "service"}>
@@ -43,7 +35,7 @@ export function Service({
           src="/icons/icons8-delete-50.png"
           alt="Delete icon"
           className="delete-btn"
-          onClick={() => handleClick()}
+          onClick={() => setDeleteModal(true)}
         />
       </div>
       {deleteModal && (
@@ -51,6 +43,7 @@ export function Service({
           setDeleteModal={setDeleteModal}
           onDelete={onDelete}
           id={id}
+          handleCancel={handleCancel}
         />
       )}
     </>
