@@ -3,7 +3,7 @@ import {
   DELETE_SERVICE,
   UPDATE_SERVICE,
 } from "../actions/actionTypes.ts";
-import type { ServiceType } from "../../components/ServiceForm.tsx";
+import type { ServiceType } from "../../App.tsx";
 
 type StateType = {
   services: ServiceType[];

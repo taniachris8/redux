@@ -1,4 +1,4 @@
-import type { ServiceType } from "../../components/ServiceForm";
+import type { ServiceType } from "../../App.tsx";
 import {
   ADD_SERVICE,
   DELETE_SERVICE,
@@ -8,6 +8,8 @@ import {
   START_EDITING,
   CANCEL_EDITING,
   SET_VALIDATION_ERROR,
+  SET_SEARCH_TERM,
+  CLEAR_SEARCH,
 } from "./actionTypes.ts";
 
 export const addService = (service: ServiceType) => ({
@@ -50,3 +52,12 @@ export const setValidationError = (error: string) => ({
   type: SET_VALIDATION_ERROR,
   payload: error,
 });
+
+export const setSearchTerm = (searchTerm: string) => ({
+  type: SET_SEARCH_TERM,
+  payload: searchTerm,
+});
+
+export const clearSearch = () => ({
+  type: CLEAR_SEARCH,
+})

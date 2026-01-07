@@ -1,5 +1,5 @@
 import { DeleteConfirmationModal } from "./DeleteConfirmationModal";
-import type { ServiceType } from "./ServiceForm";
+import type { ServiceType } from "../App";
 import { useState } from "react";
 
 type ServiceProps = {

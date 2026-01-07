@@ -9,7 +9,7 @@ export function DeleteConfirmationModal({
   setDeleteModal,
   onDelete,
   id,
-  handleCancel
+  handleCancel,
 }: DeleteConfirmationModalProps) {
   return (
     <>

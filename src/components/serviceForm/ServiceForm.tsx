@@ -1,35 +1,28 @@
 import { nanoid } from "nanoid";
-import { useDispatch, useSelector } from "react-redux";
-import { Services } from "./Services";
-import { rootReducer } from "../state/store";
-
+import { useDispatch } from "react-redux";
 import {
   addService,
   updateService,
-  deleteService,
   setFormField,
-  startEditing,
   cancelEditing,
   setValidationError,
   clearForm,
-} from "../state/actions/actionCreator.ts";
+} from "../../state/actions/actionCreator.ts";
 
-export type ServiceType = {
-  id: string;
-  name: string;
-  price: number;
+type ServiceFormProps = {
+  serviceName: string;
+  servicePrice: string;
+  editingId: string;
+  error: string;
 };
 
-export function ServiceForm() {
+export function ServiceForm({
+  serviceName,
+  servicePrice,
+  editingId,
+  error,
+}: ServiceFormProps) {
   const dispatch = useDispatch();
-
-  const { serviceName, servicePrice, editingId, error } = useSelector(
-    (state: ReturnType<typeof rootReducer>) => state.formReducer
-  );
-
-  const services = useSelector(
-    (state: ReturnType<typeof rootReducer>) => state.servicesReducer.services
-  );
 
   function validateForm(name: string, price: number) {
     if (name.trim().length < 2) {
@@ -120,14 +113,6 @@ export function ServiceForm() {
         )}
       </form>
       {error && <p className="error-message">{error}</p>}
-
-      <Services
-        services={services}
-        onEdit={(service) => dispatch(startEditing(service))}
-        onDelete={(id) => dispatch(deleteService(id))}
-        editingId={editingId}
-        handleCancel={() => dispatch(cancelEditing())}
-      />
     </>
   );
 }
